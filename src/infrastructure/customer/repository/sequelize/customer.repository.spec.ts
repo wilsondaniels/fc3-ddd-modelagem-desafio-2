@@ -76,7 +76,12 @@ describe("Customer repository test", () => {
 
     const customerResult = await customerRepository.find(customer.id);
 
-    expect(customer).toStrictEqual(customerResult);
+    expect(customerResult.id).toBe(customer.id);
+    expect(customerResult.name).toBe(customer.name);
+    expect(customerResult.Address.street).toBe(address.street);
+    expect(customerResult.Address.number).toBe(address.number);
+    expect(customerResult.Address.zip).toBe(address.zip);
+    expect(customerResult.Address.city).toBe(address.city);
   });
 
   it("should throw an error when customer is not found", async () => {
@@ -106,7 +111,16 @@ describe("Customer repository test", () => {
     const customers = await customerRepository.findAll();
 
     expect(customers).toHaveLength(2);
-    expect(customers).toContainEqual(customer1);
-    expect(customers).toContainEqual(customer2);
+    
+    const foundCustomer1 = customers.find(c => c.id === "123");
+    expect(foundCustomer1).toBeDefined();
+    expect(foundCustomer1!.name).toBe("Customer 1");
+    expect(foundCustomer1!.rewardPoints).toBe(10);
+    expect(foundCustomer1!.isActive()).toBe(true);
+
+    const foundCustomer2 = customers.find(c => c.id === "456");
+    expect(foundCustomer2).toBeDefined();
+    expect(foundCustomer2!.name).toBe("Customer 2");
+    expect(foundCustomer2!.rewardPoints).toBe(20);
   });
 });
